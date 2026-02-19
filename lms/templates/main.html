@@ -1,0 +1,53 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-10 col-lg-8">
+
+        <div class="p-5 mb-4 bg-white rounded-3 shadow-sm border-start border-4" style="border-color: var(--main-color) !important;">
+            <div class="container-fluid py-2">
+                {% if session.get('user_id') %}
+                    <h1 class="display-5 fw-bold text-dark">반갑습니다, {{ session['user_name'] }}님!</h1>
+                    <p class="col-md-10 fs-5 text-muted">LMS 시스템에 접속하셨습니다. 오늘도 즐거운 학습과 소통의 시간이 되시길 바랍니다.</p>
+                {% else %}
+                    <h1 class="display-5 fw-bold text-dark">환영합니다! LMS 페이지입니다.</h1>
+                    <p class="col-md-10 fs-5 text-muted">본 시스템은 학습 관리와 자유로운 정보 공유를 위해 제작되었습니다. 모든 기능을 이용하시려면 로그인이 필요합니다.</p>
+                {% endif %}
+
+                <hr class="my-4 opacity-25">
+
+                <div class="d-flex gap-2">
+                    <a href="/board" class="btn btn-dark btn-lg px-4" style="background-color: var(--main-color); border: none;">
+                        <i class="bi bi-chat-dots me-2"></i>자유게시판 바로가기
+                    </a>
+                    {% if not session.get('user_id') %}
+                        <a href="/login" class="btn btn-outline-secondary btn-lg px-4">로그인</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-md-stretch">
+            <div class="col-md-6 mb-4">
+                <div class="h-100 p-4 bg-white border rounded-3 shadow-sm">
+                    <h4 class="fw-bold"><i class="bi bi-megaphone me-2 text-primary"></i>공지사항</h4>
+                    <p class="text-muted small">시스템 점검 및 주요 공지사항을 확인하세요.</p>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-2"><small class="text-muted">[2024-05-20]</small> 시스템 안정화 작업 안내</li>
+                        <li class="mb-2"><small class="text-muted">[2024-05-18]</small> 개인정보 처리방침 개정 안내</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="h-100 p-4 bg-white border rounded-3 shadow-sm">
+                    <h4 class="fw-bold"><i class="bi bi-info-circle me-2 text-info"></i>이용 안내</h4>
+                    <p class="text-muted small">LMS 시스템을 처음 이용하시나요?</p>
+                    <p>회원가입 후 자유게시판을 통해 다른 사용자들과 의견을 나눌 수 있습니다. 마이페이지에서 내 정보를 관리해 보세요.</p>
+                    <a href="/join" class="btn btn-sm btn-outline-dark">회원가입 안내</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
